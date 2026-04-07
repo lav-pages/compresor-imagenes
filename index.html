@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Compresor de Imagen - Reduce tamaño sin perder calidad" />
+  <title>Compresor de Imagen</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="hero">
+      <h1>Compresor de Imagen</h1>
+      <p class="lead">Reduce el tamaño de tu imagen manteniendo la calidad</p>
+    </header>
+
+    <!-- LAYOUT HORIZONTAL: entrada izquierda, resultado derecha -->
+    <section class="workspace layout">
+      <!-- PANEL INPUT: Configuración -->
+      <div class="panel card config-card panel-input">
+        <div class="section-header">
+          <h2>Configuración</h2>
+        </div>
+
+        <!-- File Upload -->
+        <div class="field-group">
+          <span class="section-label">Selecciona imagen</span>
+          <div class="file-input-wrapper">
+            <input type="file" id="image-input" accept="image/*">
+            <label for="image-input" class="file-input-label">
+              <span id="file-name">Selecciona o arrastra</span>
+              <span id="file-size-text" class="file-size-text"></span>
+            </label>
+          </div>
+        </div>
+
+         <!-- Quality Slider -->
+        <div class="field-group">
+          <span class="section-label">Nivel de calidad</span>
+          <div class="slider-container">
+            <input type="range" id="quality" min="10" max="100" value="75">
+            <span class="quality-value" id="quality-value">75%</span>
+          </div>
+          <p class="hint-text">Más alto = mejor calidad, menos compresión</p>
+        </div>
+
+         <!-- Format Selection -->
+        <div class="field-group">
+          <span class="section-label">Formato de salida</span>
+          <div class="radio-group">
+            <label class="radio-option">
+              <input type="radio" name="format" value="jpeg" checked>
+              <span>JPEG</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="format" value="png">
+              <span>PNG</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="format" value="webp">
+              <span>WebP</span>
+            </label>
+          </div>
+          <p class="hint-text">JPEG: mejor para fotografías · PNG: sin pérdida · WebP: moderno y compacto</p>
+        </div>
+
+        <!-- Buttons -->
+        <div class="btn-group">
+          <button class="btn btn-primary btn-full" id="reset-btn">🗑️ Limpiar</button>
+        </div>
+      </div>
+
+      <!-- PANEL OUTPUT: Resultado -->
+      <div class="panel card output-card panel-output">
+        <div class="section-header">
+          <h2>📊 Resultado y descarga</h2>
+        </div>
+
+        <!-- Image Preview -->
+        <div class="preview-container">
+          <div id="preview-area" class="preview-area">
+            <div class="preview-placeholder">
+              <span class="placeholder-icon">🖼️</span>
+              <p>Previsualización aquí</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stats -->
+        <div id="stats-container" class="stats-container hidden">
+          <div class="stat-item">
+            <span class="stat-label">Tamaño original</span>
+            <span class="stat-value" id="orig-size">—</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Comprimido</span>
+            <span class="stat-value" id="comp-size">—</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Reducción</span>
+            <span class="stat-value reduction" id="reduction">—</span>
+          </div>
+        </div>
+
+        <!-- Download Buttons -->
+        <div id="download-area" class="download-area hidden">
+          <button id="download-btn" class="btn btn-primary">⬇️ Descargar</button>
+          <span id="status-msg" class="status-msg" aria-live="polite"></span>
+        </div>
+      </div>
+    </section>
+
+    <footer class="foot">✓ Compresión segura: 100% en el navegador, sin envío de datos a servidores</footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
